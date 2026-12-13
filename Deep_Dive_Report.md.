@@ -1,0 +1,55 @@
+# Task 3: Customer & Regional Segmentation Deep-Dive Report
+**Internship:** Data Analytics Internship — ApexPlanet Software Pvt. Ltd.  
+**Dataset:** Retail Transactions (`1,000` orders | `947` unique customers)  
+**Tools Used:** Python (Google Colab), Power BI Desktop (DAX & Interactive Visuals)
+
+---
+
+## 1. Executive Summary
+This deep-dive analysis segments `1,000` retail orders (`947` unique customers) across **Order Value Tiers**, **Product Categories**, **Cities**, and **Customer Age Groups** to pinpoint primary revenue drivers and high-potential growth segments. Revenue is heavily concentrated in **High-Value orders (`65.82%` of total revenue)** and **Electronics (`36.43%` of total revenue)**, while regional and demographic breakdowns highlight clear opportunities to expand high-ticket purchasing in mid-performing segments.
+
+---
+
+## 2. Core Business KPIs
+| Metric | Value | Notes |
+| :--- | :--- | :--- |
+| **Total Revenue / Sales** | **139.40M** | Total sales across `1,000` completed orders |
+| **Average Order Value (AOV)** | **139,399.44** | Mean revenue per order |
+| **Revenue per Customer** | **147,201.09** | Mean lifetime spend across `947` unique customers |
+| **High-Value Order Share (%)** | **~50.00%** | Share of orders exceeding the `108,594.03` median threshold |
+
+---
+
+## 3. Key Segmentation Findings
+
+### A. Order Value Tiers
+* **Revenue Concentration:** The **High Value** tier (`334` orders) generates **`~91.75M` (`65.82%` of total revenue)**, outperforming **Mid Value** (`~37.26M` / `26.73%`) and **Low Value** (`~10.38M` / `7.45%`) combined.
+* **Basket Drivers:** High-Value orders are supported by larger basket quantities (avg. `7.68` units) and higher unit pricing (avg. `36,463.04`).
+
+### B. Product Categories
+* **Top Revenue Generator:** **Electronics** leads all categories with **`50.78M` (`36.43%` of total revenue)** and the highest share of high-value orders (`52.26%`), followed by **Education** (`25.03M`) and **Grocery** (`22.23M`).
+* **Highest Order Size vs. Lagging Tier:** **Grocery** achieves the highest category AOV (`145,305.30`), whereas **Fashion** trails in both total sales (`19.84M`) and AOV (`127,153.18`).
+
+### C. Regional / City Performance
+* **Revenue Leaders:** Among named cities, **Patna** leads in total revenue (`19.29M`), followed closely by **Kolkata** (`18.88M`), **Bengaluru** (`18.77M`), and **Mumbai** (`18.76M`).
+* **High-Ticket & Category Pockets:** **Bengaluru** leads named cities in AOV (`153,881.76`) and dominates **Fashion** (`4.04M`) and **Grocery** (`3.58M`), while **Kolkata** (`7.68M`) and **Mumbai** (`7.61M`) lead **Electronics** revenue and high-value order concentration (`52.63%` in Kolkata).
+
+### D. Customer Age Groups
+* **Peak Spending Bracket:** Customers aged **36–45** generate the highest total revenue (`31.53M`), representing the strongest core demographic.
+* **Conversion Opportunity:** The **26–35** segment contributes strong order volume (`21.3%` revenue share) but has a lower high-value order share (`45.66%`), indicating room to upsell larger baskets.
+
+---
+
+## 4. Actionable Business Recommendations
+1. **Protect & Expand High-Value Bundles:** Launch priority loyalty perks and multi-item bundles in **Electronics** and **Grocery** across top-performing metros (**Patna, Kolkata, Mumbai, Bengaluru**) to sustain the `65.82%` High-Value tier revenue engine.
+2. **Upsell the 26–35 Demographic & Fashion Category:** Introduce tiered cart discounts (e.g., spend-more-save-more thresholds above `110K`) targeted at **26–35** buyers and replicate **Bengaluru's** high-performing **Fashion** merchandising strategy in **Delhi, Hyderabad, and Kolkata**.
+3. **Improve Regional Data Capture:** Enforce mandatory city validation at checkout to eliminate `Unknown` city entries and ensure 100% regional attribution in future reporting.
+
+---
+
+## 5. Repository & Deliverable Structure
+* `notebooks/` — Google Colab Python segmentation, cross-tabulation, and chart generation notebook (`.ipynb`)
+* `data/` — Aggregated KPI tables (`tier_kpis.csv`, `category_kpis.csv`, `city_kpis.csv`, `age_kpis.csv`, `city_cat_rev.csv`)
+* `visuals/` — Exported Python PNG charts & interactive Power BI dashboard screenshot
+* `dashboard/` — `ApexPlanet_Task3_Interactive_Dashboard.pbix`
+* `Deep_Dive_Report.md` — Executive summary, KPIs, segmentation insights, and recommendations
